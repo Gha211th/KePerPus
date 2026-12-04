@@ -59,11 +59,15 @@ export default function LibraryPage() {
   return (
     <main className="w-screen h-screen flex flex-col justify-center items-center">
       <h1>kePerPus first overview (connect to API)</h1>
+      <h2>query: {query}</h2>
       {bookData ? (
         <p>book data length: {bookData.length}</p>
       ) : (
         <p>api is not connected</p>
       )}
+      <button onClick={() => triggerShowMore()} className="category-btn">
+        add more datas
+      </button>
     </main>
   );
 }

@@ -24,7 +24,7 @@ export default function NavbarComponents() {
         {/* Logo */}
         <Link
           to="/"
-          className="w-[clamp(120px,8vw,140px)] clickable hidden md:block hover:scale-110 transition-all duration-300"
+          className="w-[clamp(120px,8vw,140px)] clickable hidden md:block"
         >
           <img src={logo} alt="logo" />
         </Link>
@@ -56,17 +56,14 @@ export default function NavbarComponents() {
           }`}
         >
           <li className="clickable">
-            <Link
-              to="/library"
-              className="block px-4 py-2 hover:scale-110 transition-all duration-300"
-            >
+            <Link to="/library" className="block px-4 py-2">
               Library
             </Link>
           </li>
           <li className="clickable">
             <Link
               to="/bookmark"
-              className="flex items-center justify-center gap-2 px-4 py-2 hover:scale-110 transition-all duration-300"
+              className="flex items-center justify-center gap-2 px-4 py-2 "
             >
               <Bookmark size={16} /> <span>Bookmark</span>
             </Link>
@@ -74,7 +71,7 @@ export default function NavbarComponents() {
           <li className="clickable">
             <Link
               to="/about"
-              className="inline-block px-4 py-2 bg-primary text-secondary rounded-full text-nowrap hover:scale-110 transition-all duration-300"
+              className="inline-block px-4 py-2 bg-primary text-secondary rounded-full text-nowrap "
             >
               About Us
             </Link>

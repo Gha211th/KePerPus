@@ -1,11 +1,26 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 @import "tailwindcss";
 
+/* Add my custom class */
 @theme {
   --color-primary: #ff5900;
   --color-secondary: #242424;
   --color-dominant: #f1efe3;
   --color-darker: #2f2f2f;
+  --color-grey-custom: #6d6d6d;
+  --color-greyDark-custom: #595959;
 
   --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+}
+
+.clickable {
+  @apply transition duration-300 ease-in-out cursor-pointer active:scale-110 hover:scale-110;
+}
+
+.clickable-2 {
+  @apply transition duration-300 ease-in-out cursor-pointer active:scale-95 hover:scale-95;
+}
+
+.category-btn {
+  @apply bg-grey-custom text-dominant font-plus-jakarta font-semibold text-[0.8rem] md:text-[1.3rem] px-4 py-2 tracking-tight rounded-xl hover:bg-greyDark-custom transition-all duration-300 hover:scale-95;
 }
