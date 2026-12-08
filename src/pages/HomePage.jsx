@@ -8,6 +8,8 @@ import { TypingAnimation } from "../components/ui/typing-animation.tsx";
 import { TextAnimate } from "../components/ui/text-animate.tsx";
 import Card from "../components/CardComponents.jsx";
 import CardDetailedBook from "../components/CardDetailedBook.jsx";
+import SearchCard from "../components/SearchCardComponent.jsx";
+import Footer from "../components/FooterComponent.jsx";
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -51,7 +53,7 @@ export default function HomePage() {
       <img src={effect} alt="effect" className="w-full h-auto bg-dominant" />
       <main className="flex flex-col w-full md:6/10 bg-dominant mx-auto gap-[10vh] items-center justify-center font-plus-jakarta">
         {/* SESI KATEGORI */}
-        <section className="w-full h-fit px-20 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mt-20">
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mt-20">
           <TextAnimate
             className="font-bold text-primary text-2xl lg:text-4xl tracking-tight text-center mb-2"
             animate="slideUp"
@@ -108,7 +110,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU NOVEL */}
-        <section className="w-full h-fit px-20 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-5">
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-5">
           <div className="w-full flex flex-row justify-between items-center mb-5">
             <TextAnimate
               className="font-bold text-primary text-2xl lg:text-3xl tracking-tight"
@@ -119,11 +121,14 @@ export default function HomePage() {
             >
               Novel & Fiksi→
             </TextAnimate>
-            <span className="font-semibold text-primary text-lg lg:text-xl tracking-tight">
+            <span
+              className="font-semibold text-primary text-lg lg:text-xl tracking-tight cursor-pointer"
+              onClick={() => changeQuery("Novel & Fiksi")}
+            >
               Lihat Semua
             </span>
           </div>
-          <div className="flex flex-wrap justify-between gap-2">
+          <div className="w-full flex flex-wrap justify-between gap-7">
             {booksData.novel_fiksi.map((book) => (
               <Card
                 key={book.id}
@@ -137,7 +142,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU BEST SELLER */}
-        <section className="w-full h-fit px-20 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-10">
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-10">
           <CardDetailedBook
             bookselling={"Buku Best Seller"}
             title={booksData.book_detailed[0].title}
@@ -151,7 +156,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU BISNIS */}
-        <section className="w-full h-fit px-20 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
           <div className="w-full flex flex-row justify-between items-center mb-5">
             <TextAnimate
               className="font-bold text-primary text-2xl lg:text-3xl tracking-tight"
@@ -162,11 +167,14 @@ export default function HomePage() {
             >
               Bisnis & Ekonomi→
             </TextAnimate>
-            <span className="font-semibold text-primary text-lg lg:text-xl tracking-tight">
+            <span
+              className="font-semibold text-primary text-lg lg:text-xl tracking-tight cursor-pointer"
+              onClick={() => changeQuery("Bisnis & Ekonomi")}
+            >
               Lihat Semua
             </span>
           </div>
-          <div className="flex flex-wrap justify-between gap-2">
+          <div className="flex flex-wrap justify-between gap-7 w-full">
             {booksData.bisnis_ekonomi.map((book) => (
               <Card
                 key={book.id}
@@ -180,7 +188,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI MEGA BEST SELLER */}
-        <section className="w-full h-fit px-20 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-10">
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-10">
           <CardDetailedBook
             bookselling={"Mega Best Seller"}
             title={booksData.book_detailed[1].title}
@@ -194,7 +202,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU PENGEMBANGAN DIRI */}
-        <section className="w-full h-fit px-20 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
           <div className="w-full flex flex-row justify-between items-center mb-5">
             <TextAnimate
               className="font-bold text-primary text-2xl lg:text-3xl tracking-tight"
@@ -205,11 +213,14 @@ export default function HomePage() {
             >
               Pengembangan Diri→
             </TextAnimate>
-            <span className="font-semibold text-primary text-lg lg:text-xl tracking-tight">
+            <span
+              className="font-semibold text-primary text-lg lg:text-xl tracking-tight cursor-pointer"
+              onClick={() => changeQuery("self improvment")}
+            >
               Lihat Semua
             </span>
           </div>
-          <div className="flex flex-wrap justify-between gap-2">
+          <div className="flex flex-wrap justify-between gap-7 w-full">
             {booksData.pengembangan_diri.map((book) => (
               <Card
                 key={book.id}
@@ -221,6 +232,10 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center items-center my-10">
+          <SearchCard />
+        </section>
+        <Footer />
       </main>
     </>
   );

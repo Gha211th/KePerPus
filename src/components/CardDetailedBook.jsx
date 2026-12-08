@@ -20,7 +20,7 @@ export default function CardDetailedBook({
 
   return (
     <div className="w-full flex flex-col-reverse justify-between gap-5">
-      <div className="w-full h-full flex flex-col bg-secondary rounded-2xl overflow-hidden p-6 font-plus-jakarta clickable-2">
+      <div className="w-full h-full flex flex-col bg-secondary rounded-2xl overflow-hidden p-6 font-plus-jakarta clickable-2 cursor-pointer">
         <div className="w-full flex flex-row gap-10 items-center">
           <div className="w-1/3 lg:w-1/4 shrink-0">
             <img src={img} className="w-full h-full object-cover rounded-lg" />
@@ -58,7 +58,7 @@ export default function CardDetailedBook({
           {bookselling}
         </TextAnimate>
         <button
-          className="w-fit text-dominant bg-primary px-4 py-3 font-semibold text-sm lg:text-lg rounded-full clickable-2"
+          className="w-fit text-dominant bg-primary px-4 py-3 font-semibold text-sm lg:text-lg rounded-full clickable-2 cursor-pointer"
           onClick={() => changeQuery(query)}
         >
           +Lihat lebih banyak
