@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Search } from "lucide-react";
+import Card from "../components/CardComponents";
 
 export default function LibraryPage() {
   // memberikan informasi terkait alamat search
@@ -38,6 +39,8 @@ export default function LibraryPage() {
       } else {
         setBookData((prev) => [...prev, ...(data.items || [])]);
       }
+
+      setHasmore(items.length === maxResults);
     } catch (e) {
       console.log(`status log: ${e}`);
     } finally {
@@ -51,13 +54,14 @@ export default function LibraryPage() {
   }, [query]);
 
   const triggerShowMore = () => {
+    if (isLoading || !hasMore) return;
     const addPage = page + 1;
     setPage(addPage);
-    getBookData();
+    getBookData(addPage, false);
   };
 
   return (
-    <main className="w-screen h-screen flex flex-col justify-center items-center">
+    <main className="w-screen min-h-[80vh] flex flex-col justify-center items-center bg-dominant">
       <h1>kePerPus first overview (connect to API)</h1>
       <h2>query: {query}</h2>
       {bookData ? (
@@ -68,6 +72,16 @@ export default function LibraryPage() {
       <button onClick={() => triggerShowMore()} className="category-btn">
         add more datas
       </button>
+      <div className="flex flex-row gap-2 font-plus-jakarta tracking-tight items-center text-primary">
+        <Search size={40} />
+        <h2 className="text-xl lg:text-2xl font-semibold">
+          {!query
+            ? "Masukan Kata Kunci Pencarian"
+            : isLoading || bookData.length === 0
+              ? "Sedang Memuat data...."
+              : `${bookData.length} untuk pencarian ${query}`}
+        </h2>
+      </div>
     </main>
   );
 }

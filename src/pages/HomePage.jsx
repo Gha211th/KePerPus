@@ -9,7 +9,6 @@ import { TextAnimate } from "../components/ui/text-animate.tsx";
 import Card from "../components/CardComponents.jsx";
 import CardDetailedBook from "../components/CardDetailedBook.jsx";
 import SearchCard from "../components/SearchCardComponent.jsx";
-import Footer from "../components/FooterComponent.jsx";
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -235,7 +234,6 @@ export default function HomePage() {
         <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center items-center my-20">
           <SearchCard />
         </section>
-        <Footer />
       </main>
     </>
   );

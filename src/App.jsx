@@ -1,6 +1,7 @@
 // import package
 import React, { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Footer from "./components/FooterComponent";
 
 //import pages
 import HomePage from "./pages/HomePage";
@@ -22,6 +23,9 @@ export default function App() {
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/book_detail" element={<DetailPage />} />
         </Routes>
+        <div className="w-full mt-auto">
+          <Footer />
+        </div>
       </div>
     </Router>
   );

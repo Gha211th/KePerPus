@@ -55,7 +55,7 @@ export default function NavbarComponents() {
             isOpen ? "flex" : "hidden lg:flex"
           }`}
         >
-          <li className={`clickable ${isOpen ? "block" : "hidden"}`}>
+          <li className={`clickable ${isOpen ? "block" : "hidden"} lg:hidden`}>
             <Link to="/" className="block px-4 py-2">
               Home
             </Link>
