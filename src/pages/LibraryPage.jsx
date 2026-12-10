@@ -16,23 +16,20 @@ export default function LibraryPage() {
 
   const maxResults = 8;
 
-  async function getBookData(reset = false) {
+  async function getBookData(reset = false, targetPage = 0) {
     if (!query) return;
 
     setIsLoading(true);
     try {
       const API_KEY = import.meta.env.VITE_API_KEY;
-      const startIndex = reset ? 0 : page * maxResults;
+      const startIndex = reset ? 0 : targetPage * maxResults;
 
       const res = await fetch(
         `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}&startIndex=${startIndex}&maxResults=${maxResults}&key=${API_KEY}`,
       );
 
       const data = await res.json();
-      console.log(`query code= ${query}`);
-      console.log(`Google api book is connected!:\n`, data);
-      console.log(data.items.map((item) => item.volumeInfo));
-      console.log(data.items.map((item) => item.id));
+      console.log(data);
 
       if (reset) {
         setBookData(data.items || []);
@@ -40,7 +37,7 @@ export default function LibraryPage() {
         setBookData((prev) => [...prev, ...(data.items || [])]);
       }
 
-      setHasmore(items.length === maxResults);
+      setHasmore(data.items?.length === maxResults);
     } catch (e) {
       console.log(`status log: ${e}`);
     } finally {
@@ -50,31 +47,22 @@ export default function LibraryPage() {
 
   useEffect(() => {
     setBookData([]);
-    getBookData(true);
+    setPage(0);
+    getBookData(true, 0);
   }, [query]);
 
   const triggerShowMore = () => {
-    if (isLoading || !hasMore) return;
     const addPage = page + 1;
     setPage(addPage);
-    getBookData(addPage, false);
+    getBookData(false, addPage);
   };
 
   return (
-    <main className="w-screen min-h-[80vh] flex flex-col justify-center items-center bg-dominant">
-      <h1>kePerPus first overview (connect to API)</h1>
-      <h2>query: {query}</h2>
-      {bookData ? (
-        <p>book data length: {bookData.length}</p>
-      ) : (
-        <p>api is not connected</p>
-      )}
-      <button onClick={() => triggerShowMore()} className="category-btn">
-        add more datas
-      </button>
-      <div className="flex flex-row gap-2 font-plus-jakarta tracking-tight items-center text-primary">
+    <main className="w-full flex flex-col items-center bg-dominant my-[10vh]">
+      {/* HEADER PENCARIAN */}
+      <div className="flex flex-row gap-2 font-plus-jakarta tracking-tight items-center text-primary mb-[5vh]">
         <Search size={40} />
-        <h2 className="text-xl lg:text-2xl font-semibold">
+        <h2 className="text-2xl lg:text-3xl font-semibold">
           {!query
             ? "Masukan Kata Kunci Pencarian"
             : isLoading || bookData.length === 0
@@ -82,6 +70,39 @@ export default function LibraryPage() {
               : `${bookData.length} untuk pencarian ${query}`}
         </h2>
       </div>
+
+      {/* DAFTAR BUKU */}
+      <div className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-wrap justify-between gap-7 mb-5">
+        {!isLoading && bookData.length === 0 && query && (
+          <p className="text-2xl lg:text-3xl text-primary font-medium">
+            Pencarian '{query}' tidak ditemnukan
+          </p>
+        )}
+
+        {bookData.map((book) => (
+          <Card
+            key={book?.id}
+            bookId={book?.id}
+            title={book.volumeInfo?.title}
+            author={book.volumeInfo?.authors?.[0]}
+            img={book.volumeInfo?.imageLinks?.thumbnail}
+            lazy={true}
+          />
+        ))}
+      </div>
+
+      {/* BUTTON TAMBAH DATA */}
+      {query && !isLoading && hasMore && (
+        <button onClick={() => triggerShowMore()} className="add-btn my-5">
+          + Tampilkan Lebih Banyak
+        </button>
+      )}
+
+      {isLoading && bookData.length > 0 && (
+        <p className="text-primary font-plus-jakarta font-semibold text-xl lg:text-2xl my-5">
+          Sedang memuat data...
+        </p>
+      )}
     </main>
   );
 }

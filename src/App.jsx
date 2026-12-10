@@ -15,7 +15,7 @@ import NavbarComponents from "./components/NavbarComponents";
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-dominant">
         <NavbarComponents />
         <Routes>
           <Route path="/" element={<HomePage />} />

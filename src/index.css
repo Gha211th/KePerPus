@@ -10,6 +10,7 @@
   --color-grey-custom: #6d6d6d;
   --color-greyDark-custom: #595959;
   --color-blue-custom: #1e4472;
+  --color-orange-custom: #e65000;
 
   --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
 }
@@ -24,4 +25,8 @@
 
 .category-btn {
   @apply bg-grey-custom text-dominant font-plus-jakarta font-semibold text-[0.8rem] md:text-[1.3rem] px-4 py-2 tracking-tight rounded-xl hover:bg-greyDark-custom transition-all duration-300 hover:scale-95;
+}
+
+.add-btn {
+  @apply bg-primary text-dominant font-plus-jakarta font-semibold text-[0.8rem] md:text-[1.3rem] px-4 py-2 tracking-tight rounded-full hover:bg-orange-custom transition-all duration-300 hover:scale-95;
 }
