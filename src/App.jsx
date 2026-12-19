@@ -21,7 +21,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/library" element={<LibraryPage />} />
-          <Route path="/book_detail" element={<DetailPage />} />
+          <Route path="/bookdetail/:id" element={<DetailPage />} />
         </Routes>
         <div className="w-full mt-auto">
           <Footer />
