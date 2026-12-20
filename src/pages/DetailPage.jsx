@@ -57,5 +57,14 @@ export default function DetailPage() {
     fetchId();
   }, [id]);
 
-  return <div></div>;
+  if (loading)
+    return (
+      <main className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col animate-pulse"></main>
+    );
+
+  return (
+    <div className="w-full flex flex-col justify-center items-center">
+      <div className="w-3/5 min-h-[50vh] bg-black"></div>
+    </div>
+  );
 }
