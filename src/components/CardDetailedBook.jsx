@@ -21,7 +21,7 @@ export default function CardDetailedBook({
   return (
     <div className="w-full flex flex-col-reverse justify-between gap-5">
       <div className="w-full h-full flex flex-col bg-secondary rounded-2xl overflow-hidden p-6 font-plus-jakarta clickable-2 cursor-pointer">
-        <div className="w-full flex flex-row gap-10 items-center">
+        <div className="w-full flex flex-col md:flex-row gap-10 items-center">
           <div className="w-1/3 lg:w-1/4 shrink-0">
             <img src={img} className="w-full h-full object-cover rounded-lg" />
           </div>
