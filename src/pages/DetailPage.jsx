@@ -163,7 +163,7 @@ export default function DetailPage() {
                 {bookInfo.publisher || "penerbit tidak diketahui"}
               </p>
             </div>
-            <div className="w-fit h-fit flex justify-end items-center px-5 py-2 ml-5 bg-primary text-secondary rounded-full hover:scale-95 transition-all duration-300">
+            <div className="w-fit h-fit flex justify-end items-center px-5 py-2 ml-0 lg:ml-5 mt-3 bg-primary text-secondary rounded-full hover:scale-95 transition-all duration-300">
               <a
                 onClick={toggleBookMark}
                 className="flex items-center justify-center text-lg cursor-pointer font-medium"
@@ -197,7 +197,7 @@ export default function DetailPage() {
             ;
           </span>
           {/* skeleton ratig, page, bahasa & link book*/}
-          <div className="w-full flex flex-row justify-between gap-8">
+          <div className="w-full flex flex-col lg:flex-row justify-between gap-8">
             <div className="w-full flex flex-row items-center gap-5 text-dominant">
               <div className="w-fit flex flex-col justify-center text-center">
                 <h4 className="text-lg lg:text-xl leading-5 font-semibold">
@@ -224,7 +224,7 @@ export default function DetailPage() {
               href={bookInfo.previewLink || "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-plus-jakarta font-semibold text-dominant bg-primary px-5 py-2 shrink-0 inline-flex items-center rounded-full hover:scale-95 transition-all duration-300"
+              className="font-plus-jakarta font-semibold text-dominant bg-primary px-5 py-2 shrink-0 inline-flex items-center justify-center rounded-full hover:scale-95 transition-all duration-300"
             >
               Lihat lebih lanjut →
             </a>

@@ -8,6 +8,7 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import LibraryPage from "./pages/LibraryPage";
 import DetailPage from "./pages/DetailPage";
+import BookMarkPage from "./pages/BookMarkPage";
 
 //import component
 import NavbarComponents from "./components/NavbarComponents";
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/bookdetail/:id" element={<DetailPage />} />
+          <Route path="/bookmark" element={<BookMarkPage />} />
         </Routes>
         <div className="w-full mt-auto">
           <Footer />
