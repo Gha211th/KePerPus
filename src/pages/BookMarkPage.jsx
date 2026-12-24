@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Card from "../components/CardComponents";
 import { useNavigate } from "react-router-dom";
-import { img } from "motion/react-client";
 
 export default function BookMarkPage() {
   const navigate = useNavigate();
@@ -9,8 +8,6 @@ export default function BookMarkPage() {
   const [loading, isLoading] = useState(true);
 
   useEffect(() => {
-    {
-      /*
     async function fetchBookById() {
       isLoading(true);
 
@@ -25,40 +22,21 @@ export default function BookMarkPage() {
 
       try {
         const API_KEY = import.meta.env.VITE_API_KEY;
-         const fetchAll = idBookMark.map((id) =>
+        const fetchAll = idBookMark.map((id) =>
           fetch(
             `https://www.googleapis.com/books/v1/volumes/${id}?key=${API_KEY}`,
           ).then((res) => res.json()),
         );
- 
+
         const result = await Promise.all(fetchAll);
         setBooks(result);
-        setBooks(data);
-      } catch(e) {
-        console.log(e)
-      } finally {isLoading(false)}
-
-      fetchBookById();*/
-    }
-
-    async function fetchBookById() {
-      isLoding(true);
-
-      const stored = localStorage.getItem("bookmark");
-      const idStoredBook = stored ? JSON.parse(stored : [])
-
-      if (stored.length === 0) {
-        setBooks([])
-        isLoading(false)
-        return;
-      }
-
-      try {
-        
       } catch (e) {
-        
+        console.log(e);
+      } finally {
+        isLoading(false);
       }
     }
+    fetchBookById();
   }, []);
 
   return (
@@ -99,7 +77,7 @@ export default function BookMarkPage() {
         </div>
       )}
       {/* list card buku yang ditampilkan*/}
-      <div className="flex flex-wrap justify-between gap-7 w-full">
+      <div className="flex flex-wrap justify-between gap-7 w-full mt-5">
         {books.map((book) => (
           <Card
             key={book.id}
