@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Bookmark, BookMarked, Grid2x2, Target } from "lucide-react";
+import { Bookmark, Grid2x2 } from "lucide-react";
 import DOMPurify from "dompurify";
 
 export default function DetailPage() {
@@ -66,7 +66,7 @@ export default function DetailPage() {
 
   if (loading)
     return (
-      <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[6vh] md:mt-[8vh] mb-10 px-5 lg:px-0">
+      <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[6vh] md:mt-[8vh] mb-10 px-10 lg:px-0">
         <div className="w-full min-h-10 bg-secondary rounded-2xl mb-2">
           <div className="w-full min-h-9 bg-grey-pulse rounded-2xl animate-pulse"></div>
         </div>
@@ -149,7 +149,7 @@ export default function DetailPage() {
         </div>
         {/* container deskripsi*/}
         <div className="w-full lg:w-8/11 flex flex-col items-start justify-between gap-8">
-          {/* skeleton title, author, & bookmark button*/}
+          {/* container title, author, & bookmark button*/}
           <div className="w-full flex flex-col lg:flex-row justify-between font-plus-jakarta">
             <div className="flex flex-col text-dominant tracking-tight gap-2">
               <h2 className="text-2xl lg:text-3xl font-bold">
@@ -177,7 +177,7 @@ export default function DetailPage() {
               </a>
             </div>
           </div>
-          {/* skeleton deskripsi mengenai buku*/}
+          {/* container deskripsi mengenai buku*/}
           <p
             className="font-medium tracking-tight line-clamp-5 text-dominant"
             dangerouslySetInnerHTML={{
@@ -186,7 +186,7 @@ export default function DetailPage() {
               ),
             }}
           ></p>
-          {/* skeleton category*/}
+          {/* container category*/}
           <span className="flex text-dominant text-md lg:text-lg mb-2 items-center line-clamp-1 gap-2">
             <Grid2x2 />
             Category:{` `}
@@ -196,7 +196,7 @@ export default function DetailPage() {
               : "tidak ada kategori"}
             ;
           </span>
-          {/* skeleton ratig, page, bahasa & link book*/}
+          {/* container ratig, page, bahasa & link book*/}
           <div className="w-full flex flex-col lg:flex-row justify-between gap-8">
             <div className="w-full flex flex-row items-center gap-5 text-dominant">
               <div className="w-fit flex flex-col justify-center text-center">

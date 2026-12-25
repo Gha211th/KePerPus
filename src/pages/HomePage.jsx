@@ -231,7 +231,7 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center items-center my-20">
+        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center items-center mt-20 mb-30 lg:mt-35 lg:mb-50">
           <SearchCard />
         </section>
       </main>
