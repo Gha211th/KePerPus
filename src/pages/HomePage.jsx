@@ -41,7 +41,7 @@ export default function HomePage() {
           </TextAnimate>
         </div>
         <TypingAnimation
-          className="text-white/50 text-lg lg:text-2xl text-center w-[90vw] lg:w-[50vw]"
+          className="text-white/50 text-md lg:text-xl text-center w-[90vw] lg:w-[50vw]"
           duration={30}
           delay={400}
         >
