@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <>
       <header className="w-full min-h-[50vh] flex flex-col justify-center items-center bg-secondary font-plus-jakarta">
-        <div className="text-dominant font-bold tracking-tighter text-5xl text-center lg:text-7xl mb-5 mt-10 flex flex-wrap items-center justify-center gap-2">
+        <div className="text-dominant font-bold tracking-tighter text-3xl text-center lg:text-7xl mb-5 mt-10 flex flex-wrap items-center justify-center gap-2">
           <TextAnimate
             animation="slideUp"
             by="word"
