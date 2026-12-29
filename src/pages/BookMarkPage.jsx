@@ -82,7 +82,8 @@ export default function BookMarkPage() {
           <Card
             key={book.id}
             bookId={book.id}
-            title={book.volumeInfo?.authors?.[0]}
+            title={book.volumeInfo?.title}
+            author={book.volumeInfo?.authors?.[0]}
             img={book.volumeInfo?.imageLinks?.thumbnail}
             lazy={true}
           />
