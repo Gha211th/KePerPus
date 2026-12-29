@@ -66,7 +66,7 @@ export default function DetailPage() {
 
   if (loading)
     return (
-      <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[6vh] md:mt-[8vh] mb-10 px-10 lg:px-0">
+      <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[6vh] md:mt-[8vh] mb-10 px-6 lg:px-0">
         <div className="w-full min-h-10 bg-secondary rounded-2xl mb-2">
           <div className="w-full min-h-9 bg-grey-pulse rounded-2xl animate-pulse"></div>
         </div>
@@ -135,14 +135,14 @@ export default function DetailPage() {
     : "https://placehold.co/300x450?text=No+Image";
 
   return (
-    <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[3vh] px-5 lg:px-0 mb-10">
+    <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[3vh] px-6 lg:px-0 mb-10">
       <a
         onClick={() => navigate(-1)}
         className="w-full font-plus-jakarta font-bold tracking-tight text-xl lg:text-2xl text-primary cursor-pointer hover:text-orange-custom transition-all duration-300 mb-2"
       >
         ← Kembali
       </a>
-      <div className="w-full h-fit bg-secondary flex flex-col md:flex-row gap-5 rounded-2xl p-10 lg:p-10">
+      <div className="w-full h-fit bg-secondary flex flex-col md:flex-row gap-5 rounded-2xl p-6 lg:p-10">
         {/* container gambar buku */}
         <div className="h-fit w-full md:w-3/11 rounded-lg">
           <img src={hiResImg} alt="gambar buku" className="rounded-lg" />
@@ -188,7 +188,7 @@ export default function DetailPage() {
           ></p>
           {/* container category*/}
           <span className="flex text-dominant text-md lg:text-lg mb-2 items-center line-clamp-1 gap-2">
-            <Grid2x2 />
+            <Grid2x2 size={40} />
             Category:{` `}
             {bookInfo.categories
               ? bookInfo.categories.slice(0, 2).join(", ") +

@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <>
       <header className="w-full min-h-[50vh] flex flex-col justify-center items-center bg-secondary font-plus-jakarta">
-        <div className="text-dominant font-bold tracking-tighter text-3xl text-center lg:text-7xl mb-5 mt-10 flex flex-wrap items-center justify-center gap-2">
+        <div className="text-dominant font-bold tracking-tighter text-4xl text-center lg:text-6xl mb-5 mt-10 flex flex-wrap items-center justify-center gap-2">
           <TextAnimate
             animation="slideUp"
             by="word"
@@ -52,7 +52,7 @@ export default function HomePage() {
       <img src={effect} alt="effect" className="w-full h-auto bg-dominant" />
       <main className="flex flex-col w-full md:6/10 bg-dominant mx-auto gap-[10vh] items-center justify-center font-plus-jakarta">
         {/* SESI KATEGORI */}
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mt-20">
+        <section className="w-full h-fit lg:w-4/5 xl:w-4/6 flex flex-col justify-center mt-20">
           <TextAnimate
             className="font-bold text-primary text-2xl lg:text-4xl tracking-tight text-center mb-2"
             animate="slideUp"
@@ -62,7 +62,7 @@ export default function HomePage() {
           >
             Kategori Populer
           </TextAnimate>
-          <ul className="w-full flex flex-wrap p-0 items-center justify-center gap-5 mt-4">
+          <ul className="w-full flex flex-wrap p-0 items-center justify-center gap-2 lg:gap-5 mt-4">
             <button
               className="category-btn"
               onClick={() => changeQuery("novel")}
@@ -109,10 +109,10 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU NOVEL */}
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-5">
+        <section className="w-full h-fit px-6 lg:w-4/5 xl:w-4/6 flex flex-col justify-center">
           <div className="w-full flex flex-row justify-between items-center mb-5">
             <TextAnimate
-              className="font-bold text-primary text-2xl lg:text-3xl tracking-tight"
+              className="font-bold text-primary text-xl lg:text-3xl tracking-tight"
               animate="slideDown"
               as="span"
               once={true}
@@ -127,7 +127,7 @@ export default function HomePage() {
               Lihat Semua
             </span>
           </div>
-          <div className="w-full flex flex-wrap justify-between gap-7">
+          <div className="w-full flex flex-wrap justify-between gap-5">
             {booksData.novel_fiksi.map((book) => (
               <Card
                 key={book.id}
@@ -141,7 +141,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU BEST SELLER */}
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-10">
+        <section className="w-full h-fit px-6 lg:w-4/5 xl:w-4/6 flex flex-col justify-center">
           <CardDetailedBook
             bookselling={"Buku Best Seller"}
             title={booksData.book_detailed[0].title}
@@ -155,7 +155,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU BISNIS */}
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
+        <section className="w-full h-fit px-6 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
           <div className="w-full flex flex-row justify-between items-center mb-5">
             <TextAnimate
               className="font-bold text-primary text-2xl lg:text-3xl tracking-tight"
@@ -187,7 +187,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI MEGA BEST SELLER */}
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-10">
+        <section className="w-full h-fit px-6 lg:w-4/5 xl:w-4/6 flex flex-col justify-center mb-10">
           <CardDetailedBook
             bookselling={"Mega Best Seller"}
             title={booksData.book_detailed[1].title}
@@ -201,7 +201,7 @@ export default function HomePage() {
         </section>
 
         {/* SESI BUKU PENGEMBANGAN DIRI */}
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
+        <section className="w-full h-fit px-6 lg:w-4/5 xl:w-4/6 flex flex-col justify-center my-5">
           <div className="w-full flex flex-row justify-between items-center mb-5">
             <TextAnimate
               className="font-bold text-primary text-2xl lg:text-3xl tracking-tight"
@@ -231,7 +231,7 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-        <section className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-col justify-center items-center mt-20 mb-30 lg:mt-35 lg:mb-50">
+        <section className="w-full h-fit px-6 lg:w-4/5 xl:w-4/6 flex flex-col justify-center items-center mt-20 mb-30 lg:mt-35 lg:mb-50">
           <SearchCard />
         </section>
       </main>

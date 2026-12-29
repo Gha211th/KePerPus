@@ -58,7 +58,7 @@ export default function LibraryPage() {
   };
 
   return (
-    <main className="w-full flex flex-col items-center bg-dominant my-[10vh]">
+    <main className="w-full flex flex-col items-center bg-dominant my-[5vh]">
       {/* HEADER PENCARIAN */}
       <div className="flex flex-row gap-2 font-plus-jakarta tracking-tight items-center text-primary mb-[5vh]">
         <Search size={40} />
@@ -72,7 +72,7 @@ export default function LibraryPage() {
       </div>
 
       {/* DAFTAR BUKU */}
-      <div className="w-full h-fit px-18 lg:w-4/5 xl:w-4/6 flex flex-wrap justify-between gap-7 mb-5">
+      <div className="w-full h-fit px-6 lg:w-4/5 xl:w-4/6 flex flex-wrap justify-between gap-5 mb-5">
         {!isLoading && bookData.length === 0 && query && (
           <p className="text-2xl lg:text-3xl text-primary font-medium">
             Pencarian '{query}' tidak ditemnukan

@@ -19,10 +19,10 @@ export default function CardDetailedBook({
   };
 
   return (
-    <div className="w-full flex flex-col-reverse justify-between gap-5">
+    <div className="w-full flex flex-col-reverse justify-between gap-2 lg:gap-5">
       <div className="w-full h-full flex flex-col bg-secondary rounded-2xl overflow-hidden p-6 font-plus-jakarta clickable-2 cursor-pointer">
         <div className="w-full flex flex-col md:flex-row gap-10 items-center">
-          <div className="w-1/3 lg:w-1/4 shrink-0">
+          <div className="w-1/2 lg:w-1/4 shrink-0">
             <img src={img} className="w-full h-full object-cover rounded-lg" />
           </div>
           <div className="w-full flex flex-col flex-3 tracking-tight">
@@ -48,7 +48,7 @@ export default function CardDetailedBook({
       </div>
       <div className="w-full flex flex-row justify-between items-center">
         <TextAnimate
-          className="font-bold text-primary tracking-tight leading-auto text-3xl lg:text-4xl"
+          className="font-bold text-primary tracking-tight leading-auto text-xl lg:text-3xl"
           animate="slideDown"
           by="word"
           as="span"
@@ -58,7 +58,7 @@ export default function CardDetailedBook({
           {bookselling}
         </TextAnimate>
         <button
-          className="w-fit text-dominant bg-primary px-4 py-3 font-semibold text-sm lg:text-lg rounded-full clickable-2 cursor-pointer"
+          className="w-fit text-dominant bg-primary px-4 py-3 font-semibold text-xs lg:text-lg rounded-full clickable-2 cursor-pointer"
           onClick={() => changeQuery(query)}
         >
           +Lihat lebih banyak

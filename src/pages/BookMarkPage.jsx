@@ -40,7 +40,7 @@ export default function BookMarkPage() {
   }, []);
 
   return (
-    <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[3vh] px-5 lg:px-0 mb-10 font-plus-jakarta">
+    <main className="w-full lg:w-4/5 xl:w-4/6 flex flex-col mx-auto mt-[3vh] px-6 lg:px-0 mb-10 font-plus-jakarta">
       <div className="w-full flex flex-row justify-between tracking-tight">
         <h3 className="text-primary font-bold text-lg lg:text-xl">
           Tersimpan ({books.length} Items)
